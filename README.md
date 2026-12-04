@@ -1,4 +1,4 @@
-﻿# Kin Local Demo App
+# Kin Local Demo App
 
 Kin is a working local MVP for coordinating everyday care for aging parents. It is an application demo, not a promotional website. It has no email sending, email notifications, contact form, or mailto feature. Email addresses are only used as account identifiers and for manually shared family invitations.
 
@@ -56,4 +56,4 @@ The smoke check requires the local MongoDB database to be seeded and the API run
 
 ## Deployment note
 
-GitHub Pages can deploy only the built frontend, not the API, MongoDB, or private uploads. The dashboard demo buttons need a running Kin API and seeded MongoDB. To make the full app available online, host the frontend, Node API, and database separately; configure VITE_API_URL, MONGODB_URI, JWT_SECRET, CLIENT_ORIGIN, and private persistent document storage. The GitHub Pages build is only a UI preview until an API is hosted.
+GitHub Pages serves a browser demo mode that works without the API: demo sign-in, sample records, CRUD actions, and notifications use localStorage in that browser. Changes do not sync to other devices and uploaded demo documents are stored only in that browser. For shared accounts, cross-device family data, scheduled reminders, and private server-side uploads, host the Node API and MongoDB separately and configure VITE_API_URL, MONGODB_URI, JWT_SECRET, CLIENT_ORIGIN, and private persistent storage.
