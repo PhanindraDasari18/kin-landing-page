@@ -67,3 +67,7 @@ Tests run without a database. To exercise the API, run MongoDB, seed the local d
 This app needs a Node host for the API and MongoDB Atlas (or another reachable MongoDB instance). The Vite frontend can be deployed to Netlify/Vercel with build command `npm run build` and output folder `dist`. Configure `VITE_API_URL` to the hosted API base ending in `/api`. Host `server/index.js` on a Node service and set `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, `COOKIE_SECURE=true`, and `UPLOAD_DIR` to persistent private storage. Keep frontend/API HTTPS and configure credentialed CORS to the exact frontend origin. `landing.html` is included in the Vite output.
 
 Local disk uploads are not durable on many serverless/ephemeral hosts; configure persistent private storage before deployment. Never commit `.env` or demo credentials to a production repository.
+
+### GitHub Pages (static preview only)
+
+The repository includes a GitHub Actions workflow that builds the Vite app at `/kin-landing-page/` and deploys the static files when `main` is updated. In the GitHub repository, open **Settings → Pages** and choose **GitHub Actions** as the source. The workflow deploys the UI and introductory page; GitHub Pages cannot host the Express API, MongoDB, or private file uploads. To make sign-in and data features work online, deploy the API and MongoDB separately, then add the API base URL as the repository variable `VITE_API_URL` (include `/api`) under **Settings → Secrets and variables → Actions → Variables**.
