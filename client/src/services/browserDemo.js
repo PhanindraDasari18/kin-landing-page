@@ -36,6 +36,10 @@ const sample={
       {name:'Daniel Miller',relationship:'Son',phone:'+1 555 010 0130'}
     ],
     checkIn:[{status:'Doing Well',note:'Had breakfast with the neighbors.'}],
+    document:[
+      {name:'Care contacts sheet',category:'Care plan',description:'Demo contact list for appointments and day-to-day support. Example content only.',sample:true,originalName:'care-contacts-demo.pdf'},
+      {name:'Medication list',category:'Health record',description:'Demo medication checklist. Confirm all medicines with a qualified clinician.',sample:true,originalName:'medication-list-demo.pdf'}
+    ],
     provider:[
       {name:'Willow Home Support (Demo)',category:'Home caregiver',location:'Oakwood · Demo listing',experience:'6 years',price:'From $28/hr · indicative',description:'Fictional sample profile. Availability and credentials are not verified.'},
       {name:'Kindred Companions (Demo)',category:'Companionship',location:'Oakwood · Demo listing',experience:'4 years',price:'From $22/hr · indicative',description:'Fictional sample profile. Availability and credentials are not verified.'}
@@ -48,7 +52,7 @@ const sample={
     {user:'daniel-demo',title:'Task shared with you',message:'Pick up groceries has been added to family tasks.',kind:'task',read:false,createdAt:new Date(now).toISOString()}
   ]
 };
-function read(){try{const stored=JSON.parse(localStorage.getItem(DB_KEY));if(stored?.items&&stored?.users)return stored}catch{}const initial=structuredClone(sample);for(const[type,entries]of Object.entries(initial.items))initial.items[type]=entries.map(data=>{const id=uid();return{id,_id:id,type,family:initial.family._id,createdBy:'maya-demo',data,status:'active',createdAt:new Date().toISOString()}});localStorage.setItem(DB_KEY,JSON.stringify(initial));return initial}
+function read(){try{const stored=JSON.parse(localStorage.getItem(DB_KEY));if(stored?.items&&stored?.users){if(!stored.items.document?.length){stored.items.document=sample.items.document.map(data=>{const id=uid();return{id,_id:id,type:'document',family:stored.family?._id||sample.family._id,createdBy:'maya-demo',data:{...data},status:'active',createdAt:new Date().toISOString()}});localStorage.setItem(DB_KEY,JSON.stringify(stored))}return stored}}catch{}const initial=structuredClone(sample);for(const[type,entries]of Object.entries(initial.items))initial.items[type]=entries.map(data=>{const id=uid();return{id,_id:id,type,family:initial.family._id,createdBy:'maya-demo',data,status:'active',createdAt:new Date().toISOString()}});localStorage.setItem(DB_KEY,JSON.stringify(initial));return initial}
 function write(db){localStorage.setItem(DB_KEY,JSON.stringify(db))}
 function result(data){return Promise.resolve({data})}
 function failure(message,status=400){const e=new Error(message);e.response={status,data:{error:message}};return Promise.reject(e)}
