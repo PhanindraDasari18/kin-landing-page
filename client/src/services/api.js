@@ -2,7 +2,7 @@ import axios from 'axios';
 import {browserDemo} from './browserDemo.js';
 const apiUrl=import.meta.env.VITE_API_URL;
 const pagesPreview=!apiUrl&&window.location.hostname.endsWith('github.io');
-const api=axios.create({baseURL:apiUrl||'http://localhost:4000/api',withCredentials:true});
+const api=axios.create({baseURL:apiUrl||'/api',withCredentials:true});
 api.interceptors.request.use(config=>{
   return config;
 });
