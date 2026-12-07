@@ -56,20 +56,4 @@ The smoke check requires the local MongoDB database to be seeded and the API run
 
 ## Deployment note
 
-GitHub Pages serves a browser demo mode that works without the API: demo sign-in, sample records, CRUD actions, and notifications use localStorage in that browser. Changes do not sync to other devices and uploaded demo documents are stored only in that browser. For shared accounts, cross-device family data, scheduled reminders, and private server-side uploads, host the Node API and MongoDB separately and configure VITE_API_URL, MONGODB_URI, JWT_SECRET, CLIENT_ORIGIN, and private persistent storage.
-
-## Deploy the full-stack app on Render
-
-GitHub Pages runs the browser-only demo, where each browser has its own local data. To run the shared API and MongoDB-backed features, deploy the app as one full-stack Render web service. The React app and API then share the same site origin.
-
-1. Create a MongoDB Atlas cluster and database user. Copy its application connection string and replace the password/database name as instructed by Atlas.
-2. In Atlas Network Access, allow the outbound IP ranges listed in your Render service's **Connect ? Outbound** panel. Atlas only accepts connections from addresses on the project's access list.
-3. In Render, choose **New ? Blueprint**, connect this GitHub repository, and select `render.yaml`.
-4. When Render asks for `MONGODB_URI`, paste the Atlas connection string. Render generates `JWT_SECRET` for the service.
-5. Wait for the service health check at `/api/health` to pass, then open the `onrender.com` URL shown in Render. Choose **Create a new account**, register your account, and create your family space. This works with an empty Atlas database.
-
-To use the prebuilt demo accounts instead, run `npm run seed` from a trusted local environment with the Atlas `MONGODB_URI` configured. This command clears existing Kin users, family records, items, and notifications before it seeds sample data. Only run it on a fresh database or when you are prepared to replace its contents.
-
-Render's free web services can spin down when idle, so the first visit may take longer while the service starts. Uploaded documents are stored in MongoDB so they survive service restarts and deploys. Keep uploads within the app's 5 MB limit.
-
-To connect GitHub Pages to the hosted API instead, set the repository variable `VITE_API_URL` to `https://kin-family-care-phanindra.onrender.com/api`, then rerun the Pages workflow. The Render CORS and secure cookie settings include the Pages origin; the Render-hosted app remains the simpler same-origin option.
+GitHub Pages is configured to use the browser demo without contacting the local API or a remote API. Demo sign-in, sample records, family-member management, CRUD actions, and notifications use localStorage in that browser. Changes do not sync to other devices; uploaded demo documents stay in that browser. The Pages workflow forces this browser-demo mode so a stale VITE_API_URL repository variable cannot break the site.
